@@ -1,0 +1,555 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PaperMind | AI Research Assistant</title>
+
+<style>
+:root {
+    --bg: #0b1020;
+    --panel: #121a2e;
+    --border: #26324a;
+    --text: #edf2ff;
+    --muted: #9ba9c4;
+    --accent: #8b9cff;
+    --green: #62d6ad;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Segoe UI, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    padding: 22px 7%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.status {
+    color: var(--green);
+    font-size: 13px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 55px auto;
+    padding: 0 22px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.tag {
+    display: inline-block;
+    color: var(--accent);
+    border: 1px solid var(--border);
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 45px);
+    letter-spacing: -1.5px;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 1.7;
+}
+
+.search-box {
+    display: flex;
+    gap: 12px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 12px;
+    border-radius: 14px;
+    margin-bottom: 18px;
+}
+
+input, textarea {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font: inherit;
+    width: 100%;
+}
+
+input {
+    padding: 10px;
+}
+
+button {
+    background: var(--accent);
+    color: #10162b;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 20px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.hint {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+.message {
+    display: none;
+    padding: 14px;
+    border-radius: 10px;
+    margin: 18px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    background: var(--panel);
+    border: 1px solid var(--border);
+}
+
+.results {
+    display: none;
+}
+
+.paper-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 28px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+.paper-card h2 {
+    font-size: 24px;
+    line-height: 1.4;
+    margin-bottom: 13px;
+}
+
+.meta {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.meta a {
+    color: var(--accent);
+}
+
+.section {
+    margin-top: 25px;
+}
+
+.section h3 {
+    color: var(--accent);
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.section p, .section li {
+    color: #c5cfe2;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.section ul {
+    padding-left: 20px;
+}
+
+.qa-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.qa-card h2 {
+    font-size: 19px;
+    margin-bottom: 8px;
+}
+
+.qa-card > p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.chat-history {
+    max-height: 400px;
+    overflow-y: auto;
+    margin-bottom: 18px;
+}
+
+.chat-message {
+    padding: 14px;
+    border-radius: 10px;
+    margin: 12px 0;
+    line-height: 1.7;
+    font-size: 14px;
+    white-space: pre-wrap;
+}
+
+.user-message {
+    background: #263457;
+    margin-left: 12%;
+}
+
+.ai-message {
+    background: #1b2940;
+    margin-right: 5%;
+}
+
+.ask-box {
+    display: flex;
+    gap: 10px;
+    border: 1px solid var(--border);
+    padding: 9px;
+    border-radius: 10px;
+}
+
+.ask-box input {
+    padding: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px;
+    }
+
+    .container {
+        margin-top: 35px;
+    }
+
+    .search-box {
+        flex-direction: column;
+    }
+
+    .search-box button {
+        width: 100%;
+    }
+
+    .paper-card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Paper<span>Mind.</span></div>
+    <div class="status">● AI Research Workspace</div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="tag">AI-POWERED RESEARCH ASSISTANT</div>
+        <h1>Understand Research.<br>Go Beyond the Abstract.</h1>
+        <p>
+            Discover research papers, generate structured insights
+            and ask questions directly from the paper.
+        </p>
+    </section>
+
+    <section>
+        <div class="search-box">
+            <input
+                id="query"
+                type="text"
+                placeholder="Enter a research topic or arXiv ID..."
+            >
+            <button id="analyzeBtn" onclick="analyzePaper()">
+                Analyze Paper →
+            </button>
+        </div>
+
+        <p class="hint">
+            Example: 2306.04338 or Machine Learning in Healthcare
+        </p>
+    </section>
+
+    <div id="message" class="message"></div>
+
+    <section id="results" class="results">
+
+        <div class="paper-card">
+            <div class="tag">EXECUTIVE PAPER BRIEFING</div>
+
+            <h2 id="paperTitle"></h2>
+            <div id="paperMeta" class="meta"></div>
+
+            <div class="section">
+                <h3>Why It Matters</h3>
+                <p id="why"></p>
+            </div>
+
+            <div class="section">
+                <h3>Problem Statement</h3>
+                <p id="problem"></p>
+            </div>
+
+            <div class="section">
+                <h3>Methodology</h3>
+                <ul id="methods"></ul>
+            </div>
+
+            <div class="section">
+                <h3>Key Results & Findings</h3>
+                <ul id="findings"></ul>
+            </div>
+
+            <div class="section">
+                <h3>Limitations</h3>
+                <ul id="limitations"></ul>
+            </div>
+
+            <div class="section">
+                <h3>Suggested Follow-up Questions</h3>
+                <ul id="suggestions"></ul>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <h2>Ask the Research Assistant</h2>
+            <p>
+                Ask questions grounded in the analyzed research paper.
+            </p>
+
+            <div id="chatHistory" class="chat-history"></div>
+
+            <div class="ask-box">
+                <input
+                    id="question"
+                    type="text"
+                    placeholder="Ask something about this paper..."
+                    onkeydown="if(event.key === 'Enter') askQuestion()"
+                >
+                <button id="askBtn" onclick="askQuestion()">Ask</button>
+            </div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    PaperMind · Powered by LangGraph, Gemini & FAISS
+</footer>
+
+<script>
+const API_URL = "http://127.0.0.1:8000";
+
+let currentSessionId = null;
+
+function showMessage(text, isError = false) {
+    const box = document.getElementById("message");
+    box.style.display = "block";
+    box.style.borderColor = isError ? "#d96b79" : "#62d6ad";
+    box.textContent = text;
+}
+
+function hideMessage() {
+    document.getElementById("message").style.display = "none";
+}
+
+function addListItems(elementId, items) {
+    const element = document.getElementById(elementId);
+    element.replaceChildren();
+
+    const values = Array.isArray(items)
+        ? items
+        : items ? [items] : [];
+
+    values.forEach(item => {
+        const li = document.createElement("li");
+        li.textContent = String(item);
+        element.appendChild(li);
+    });
+}
+
+async function analyzePaper() {
+    const query = document.getElementById("query").value.trim();
+    const button = document.getElementById("analyzeBtn");
+
+    if (!query) {
+        showMessage("Please enter a research topic or arXiv ID.", true);
+        return;
+    }
+
+    button.disabled = true;
+    button.textContent = "Analyzing...";
+    document.getElementById("results").style.display = "none";
+    hideMessage();
+
+    try {
+        const response = await fetch(`${API_URL}/analyze`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ query })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Paper analysis failed.");
+        }
+
+        currentSessionId = data.session_id;
+        const paper = data.briefing;
+
+        document.getElementById("paperTitle").textContent =
+            paper.title || "Untitled Paper";
+
+        document.getElementById("paperMeta").replaceChildren();
+
+        const meta = document.getElementById("paperMeta");
+        meta.textContent =
+            `Authors: ${(paper.authors || []).join(", ") || "N/A"} | ` +
+            `arXiv ID: ${paper.arxiv_id || "N/A"} | ` +
+            `Published: ${paper.published || "N/A"} | `;
+
+        if (paper.link) {
+            const link = document.createElement("a");
+            link.href = paper.link;
+            link.textContent = "View Paper ↗";
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            meta.appendChild(link);
+        }
+
+        document.getElementById("why").textContent =
+            paper.why_it_matters || "Not available.";
+
+        document.getElementById("problem").textContent =
+            paper.problem_statement || "Not available.";
+
+        addListItems("methods", paper.method);
+        addListItems("findings", paper.key_results);
+        addListItems("limitations", paper.limitations);
+        addListItems("suggestions", paper.follow_up_questions);
+
+        document.getElementById("chatHistory").replaceChildren();
+        document.getElementById("results").style.display = "block";
+
+        showMessage("Paper analyzed successfully! You can now ask questions.");
+
+        document.getElementById("results").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+        showMessage(error.message, true);
+    } finally {
+        button.disabled = false;
+        button.textContent = "Analyze Paper →";
+    }
+}
+
+function addChatMessage(text, type) {
+    const history = document.getElementById("chatHistory");
+    const message = document.createElement("div");
+
+    message.className = `chat-message ${type}-message`;
+    message.textContent = text;
+
+    history.appendChild(message);
+    history.scrollTop = history.scrollHeight;
+
+    return message;
+}
+
+async function askQuestion() {
+    const input = document.getElementById("question");
+    const button = document.getElementById("askBtn");
+    const question = input.value.trim();
+
+    if (!currentSessionId) {
+        showMessage("Please analyze a paper first.", true);
+        return;
+    }
+
+    if (!question) return;
+
+    input.value = "";
+    button.disabled = true;
+
+    addChatMessage(question, "user");
+
+    const loading = addChatMessage("Thinking...", "ai");
+
+    try {
+        const response = await fetch(`${API_URL}/ask`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                session_id: currentSessionId,
+                question: question
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.detail || "Question answering failed.");
+        }
+
+        loading.textContent = data.answer || "No answer generated.";
+
+    } catch (error) {
+        loading.textContent = `Error: ${error.message}`;
+    } finally {
+        button.disabled = false;
+        input.focus();
+    }
+}
+</script>
+
+</body>
+</html>
